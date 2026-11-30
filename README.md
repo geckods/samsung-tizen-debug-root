@@ -102,17 +102,21 @@ Use the evidence label, not the model name, to decide what is known.
 |---|---|---|---|
 | **Live** | `QN65S95CAFXZA` | `T-PTMCAKUC-0080`, Tizen 8.0.0 | `id` returned `uid=0(root)`; root path executed on 2026-09-12 |
 | **Live, independent report** | `TU65M73HAUXXC` (M73H / X22) | `T-X22UDHDEUC-0100-1245.5`, Tizen 10.0 | `id` returned `uid=0(root)` with `context="User::Shell"`; reported by @zebazoke-crypto on 2026-11-18 in [#1](https://github.com/geckods/samsung-tizen-root/issues/1) |
-| **Static only** | Tizen 10 `T-PTMHDEUC-0100` | `vddebugmenu.service` and `libsdbd_plugin` inspected offline | No live result for this exact image; the X22 build above is a separate third-party report |
-| **Not tested** | Any other Samsung model, region, or Tizen 10 build | — | No claim; do not extrapolate from either live result |
+| **Live, independent report** | `UN43U8000HFXZA` (U8000H, 2026) | `T-KSU2EHAKUC-0100-1242.0`, Tizen 10.0 | `id` returned `uid=0(root)` via the `hyperuart_vddebugmenu` path; reported by @michaelgnslvs on 2026-11-18 in [#1](https://github.com/geckods/samsung-tizen-root/issues/1) |
+| **Community report, not validated** | `QN65LS03HWFXZA` (The Frame Pro, 2026) | `T-RSMHAKUC-0100-1247.5` / `REL-202609241420`, Tizen 10.0 | Post-root app/service and boot-hook behaviour reported; no explicit `uid=0` evidence or root method; not validated support; reported by @jundis on 2026-11-30 in [#1](https://github.com/geckods/samsung-tizen-root/issues/1) |
+| **Static only** | Tizen 10 `T-PTMHDEUC-0100` | `vddebugmenu.service` and `libsdbd_plugin` inspected offline | No live result for this exact image; the independent T10 reports above are separate builds |
+| **Not tested** | Any other Samsung model, region, or Tizen 10 build | — | No claim; do not extrapolate from any reported result |
 
 “Live” means a command ran on the unit and returned uid 0. “Live, independent
 report” means a third party reported that result in issue #1; it has not been
 re-run by the repository owner. “Static only” means the relevant files or
 strings were present in a firmware image; it is not a successful root test.
+“Community report, not validated” means the report does not establish a root
+result and must not be treated as supported.
 
-The Tizen 10 result is one model and one build. The same issue thread also
-contains a Vetro agent-integration attempt that did not complete; it is not
-counted as a root result.
+The Tizen 10 rows are independent reports, each limited to its exact model and
+firmware. The same issue thread also contains a Vetro agent-integration attempt
+that did not complete; it is not counted as a root result.
 
 ## Before you run
 
