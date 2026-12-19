@@ -2,8 +2,6 @@
 
 **License: MIT.**
 
-> **Publication artifact.** This repo is the public code and guide source for the `vddebugmenu` root path. The campaign's claim and validation record is maintained privately; this repo records only the root-path results stated below.
-
 A minimal, evidence-backed description of a root path on Samsung Tizen TVs.
 Live-tested on a Samsung S95C (`QN65S95CAFXZA`, Tizen 8) and a Samsung The
 Frame (`QA65LS03DAULXL`, Tizen 9).
