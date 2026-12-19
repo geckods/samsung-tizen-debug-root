@@ -2,8 +2,9 @@
 
 **License: MIT.**
 
-A minimal, evidence-backed description of a root path on a Samsung S95C
-(`QN65S95CAFXZA`, Tizen 8, firmware `T-PTMCAKUC-0080`).
+A minimal, evidence-backed description of a root path on Samsung Tizen TVs.
+Live-tested on a Samsung S95C (`QN65S95CAFXZA`, Tizen 8) and a Samsung The
+Frame (`QA65LS03DAULXL`, Tizen 9).
 
 This repository covers **only the `vddebugmenu` root path**. It does not describe, claim, or
 include any other finding.
@@ -83,7 +84,7 @@ is the command that runs as root. The trailing `99` inputs exit the menu.
 
 ### Limits
 
-- Live-tested on **`T-PTMCAKUC-0080`** only.
+- Live-tested on **`T-PTMCAKUC-0080`** (Tizen 8.0.0) and **`T-PTMDUABC-0090-2130.0`** (Tizen 9.0.0) only.
 - The same primitives were observed statically in later builds; this is not a
   claim of live exploitability on Tizen 10.
 - The root is **transient**. It is a command executed as uid 0, not a persistent
@@ -101,6 +102,7 @@ Use the evidence label, not the model name, to decide what is known.
 | Evidence | Target | Firmware / platform | Result |
 |---|---|---|---|
 | **Live** | `QN65S95CAFXZA` | `T-PTMCAKUC-0080`, Tizen 8.0.0 | `id` returned `uid=0(root)`; root path executed on 2026-09-12 |
+| **Live** | `QA65LS03DAULXL` (The Frame) | `T-PTMDUABC-0090-2130.0` / `24_PTM_FTV_T09`, Tizen 9.0.0 | `id` returned `uid=0(root)` with `context="User::Shell"`; shadow read returned 1; tested on 2026-12-19 |
 | **Live, independent report** | `TU65M73HAUXXC` (M73H / X22) | `T-X22UDHDEUC-0100-1245.5`, Tizen 10.0 | `id` returned `uid=0(root)` with `context="User::Shell"`; reported by @zebazoke-crypto on 2026-11-18 in [#1](https://github.com/geckods/samsung-tizen-debug-root/issues/1) |
 | **Live, independent report** | `UN43U8000HFXZA` (U8000H, 2026) | `T-KSU2EHAKUC-0100-1242.0`, Tizen 10.0 | `id` returned `uid=0(root)` via the `hyperuart_vddebugmenu` path; reported by @michaelgnslvs on 2026-11-18 in [#1](https://github.com/geckods/samsung-tizen-debug-root/issues/1) |
 | **Live, independent report** | `MRE65R87HAUXXN` (R87H, 2026) | `T-PTMHDEUC-0100-1245.5` / `REL-202609250500`, Tizen 10.0 | `id` returned `uid=0(root)` with `context="User::Shell"`; shadow read returned 1; reported by @Lenger34 on 2026-12-13 in [#1](https://github.com/geckods/samsung-tizen-debug-root/issues/1) |
